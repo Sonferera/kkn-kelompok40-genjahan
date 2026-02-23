@@ -1,0 +1,107 @@
+/* ================= ANGGOTA SECTION ================= */
+.anggota {
+  padding: 8rem 7% 5rem;
+  background-color: var(--bg);
+}
+
+.anggota .container {
+  max-width: 1000px; /* Membatasi lebar agar tetap rapi */
+  margin: auto;
+}
+
+.section-header {
+  text-align: center;
+  margin-bottom: 4rem;
+}
+
+.section-header h2 {
+  font-size: 2.8rem;
+  font-weight: 800;
+}
+
+.section-header h2 span {
+  color: var(--primary);
+}
+
+/* Base Grid System */
+.team-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4rem; /* Jarak antar kartu */
+  margin-bottom: 5rem;
+}
+
+/* Member Card Styling */
+.member-card {
+  text-align: center;
+  transition: 0.4s;
+}
+
+/* BINGKAI FOTO */
+.image-frame {
+  width: 100%;
+  aspect-ratio: 1/1; /* Membuat kotak sempurna */
+  overflow: hidden;
+  border-radius: 15px; /* Sudut melengkung */
+  border: 2px solid rgba(99, 102, 241, 0.2); /* Bingkai tipis awal */
+  position: relative;
+  margin-bottom: 1.2rem;
+  transition: 0.4s ease;
+  background: #1a1a1a;
+}
+
+.image-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: grayscale(40%); /* Efek agak pudar agar aesthetic */
+  transition: 0.5s ease;
+}
+
+/* Efek Hover pada Bingkai */
+.member-card:hover .image-frame {
+  border-color: var(--primary);
+  transform: translateY(-10px);
+  box-shadow: 0 10px 30px rgba(99, 102, 241, 0.4);
+}
+
+.member-card:hover img {
+  filter: grayscale(0%);
+  transform: scale(1.1);
+}
+
+.member-card h3 {
+  font-size: 1.2rem;
+  margin-bottom: 0.3rem;
+}
+
+.member-card p {
+  font-size: 0.9rem;
+  color: var(--text-gray);
+}
+
+/* PENGATURAN TATA LETAK KHUSUS */
+
+/* 2 Sejajar (Baris 1-12) */
+.grid-2 .member-card {
+  flex: 0 0 calc(50% - 1.5rem); /* Setengah layar dikurangi setengah gap */
+}
+
+/* 3 Sejajar (Baris terakhir 13-15) */
+.grid-3 .member-card {
+  flex: 0 0 calc(33.33% - 2rem); /* Sepertiga layar dikurangi gap */
+}
+
+/* RESPONSIVE: Di HP Semua jadi 1 atau 2 baris agar tidak kekecilan */
+@media (max-width: 600px) {
+  .grid-2 .member-card, 
+  .grid-3 .member-card {
+    flex: 0 0 100%; /* Satu orang per baris di layar kecil */
+    max-width: 300px;
+  }
+  
+  .team-grid {
+    gap: 2rem;
+  }
+}
